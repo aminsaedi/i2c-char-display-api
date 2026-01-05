@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+  lcd-api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: lcd-api
+    restart: unless-stopped
+    
+    # Run as user with i2c group access
+    user: "1000:994"
+    
+    # I2C device access (not privileged mode for security)
+    devices:
+      - /dev/i2c-1:/dev/i2c-1
+    
+    # Port mapping
+    ports:
+      - "5000:5000"
+    
+    # Environment variables
+    environment:
+      - FLASK_ENV=production
+      - I2C_ADDRESS=0x3F
+      - I2C_BUS=1
+      - LCD_COLS=16
+      - LCD_ROWS=2
+      - ANIMATION_SPEED=0.3
+      - LCD_MOCK_MODE=false
+    
+    # Volume for config persistence
+    volumes:
+      - ./config:/app/config:ro
+      - ./docker:/app/docker:ro
+      - lcd-logs:/app/logs
+    
+    # Health check
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    
+    # Logging
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  lcd-logs:

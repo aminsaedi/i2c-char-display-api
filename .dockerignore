@@ -1,0 +1,70 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Python
+__pycache__
+*.py[cod]
+*.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Documentation
+*.md
+!README.md
+docs/
+
+# Testing
+tests/
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Logs
+*.log
+logs/
+*.out
+
+# Development files
+docker-compose.override.yml
+.env.local
+.env.*.local
+
+# Temporary files
+tmp/
+*.tmp
+*.bak
+*.backup
+
+# Scripts
+setup_systemd_service.sh
+dual_scroll.py
+dual_scroll_custom.sh
+system_stats_display.py
+
+# CI/CD
+.github/
+.gitlab-ci.yml
+.travis.yml
+
+# OS files
+Thumbs.db
